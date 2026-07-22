@@ -1,0 +1,198 @@
+import React, { useState, useEffect } from 'react';
+import { Menu, X, Globe, Phone, Calendar } from 'lucide-react';
+import { Language } from '../types';
+import { TRANSLATIONS } from '../data';
+
+interface HeaderProps {
+  lang: Language;
+  setLang: (lang: Language) => void;
+  onBookClick: () => void;
+  onManageClick: () => void;
+}
+
+export default function Header({ lang, setLang, onBookClick, onManageClick }: HeaderProps) {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  
+  const t = TRANSLATIONS[lang];
+  const isRtl = lang === 'ar';
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 50) {
+        setScrolled(true);
+      } else {
+        setScrolled(false);
+      }
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const navItems = [
+    { label: t.navAccommodations, href: '#accommodations' },
+    { label: t.navDining, href: '#dining' },
+    { label: t.navWellness, href: '#wellness' },
+    { label: t.navExperiences, href: '#experiences' },
+    { label: t.navContact, href: '#contact' },
+  ];
+
+  return (
+    <header
+      id="main-header"
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        scrolled
+          ? 'bg-gold-50/95 backdrop-blur-md py-4 shadow-sm border-b border-gold-900/10 text-gold-900'
+          : 'bg-gold-50/80 backdrop-blur-xs py-5 border-b border-gold-900/5 text-gold-900'
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between">
+          
+          {/* Logo Section */}
+          <a
+            id="header-logo"
+            href="#"
+            className="flex items-center space-x-3 rtl:space-x-reverse group"
+          >
+            {/* Elegant Heritage Logo Icon */}
+            <div className="relative w-12 h-12 flex items-center justify-center border border-gold-900/10 rounded-full bg-gold-100 group-hover:border-gold-300 transition-colors duration-300">
+              <svg
+                viewBox="0 0 100 100"
+                className="w-8 h-8 fill-none stroke-gold-300 stroke-2 group-hover:scale-105 transition-transform duration-300"
+              >
+                {/* Wind tower / Heritage Arch shape */}
+                <path d="M50 15 L80 40 L80 85 L20 85 L20 40 Z" />
+                <path d="M35 85 L35 55 Q50 40 65 55 L65 85" />
+                {/* Traditional Barjeel slits */}
+                <line x1="42" y1="28" x2="42" y2="38" />
+                <line x1="50" y1="25" x2="50" y2="38" />
+                <line x1="58" y1="28" x2="58" y2="38" />
+                {/* Little decorative dome ornament */}
+                <circle cx="50" cy="12" r="2" className="fill-gold-300" />
+              </svg>
+            </div>
+            
+            <div className="flex flex-col text-left rtl:text-right">
+              <span className="font-serif text-xl tracking-[0.1em] text-gold-900 font-bold uppercase">
+                {t.hotelName}
+              </span>
+              <span className="text-[9px] tracking-widest text-gold-300 font-sans uppercase font-medium">
+                {t.hotelSub}
+              </span>
+            </div>
+          </a>
+
+          {/* Desktop Nav Items */}
+          <nav id="desktop-nav" className="hidden lg:flex items-center space-x-8 rtl:space-x-reverse">
+            {navItems.map((item, idx) => (
+              <a
+                key={idx}
+                href={item.href}
+                className="font-sans text-xs font-semibold text-gold-900/80 hover:opacity-60 transition-opacity uppercase tracking-[0.2em]"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          {/* Action Area */}
+          <div className="hidden lg:flex items-center space-x-4 rtl:space-x-reverse">
+            {/* Manage bookings link */}
+            <button
+              id="btn-manage-bookings"
+              onClick={onManageClick}
+              className="text-xs tracking-[0.2em] text-gold-900/80 hover:opacity-60 font-sans font-semibold uppercase border-b border-gold-900/20 hover:border-gold-300 pb-0.5 transition-all cursor-pointer"
+            >
+              {t.btnModifyRes}
+            </button>
+
+            {/* Language switch button */}
+            <button
+              id="btn-language-toggle"
+              onClick={() => setLang(lang === 'en' ? 'ar' : 'en')}
+              className="flex items-center space-x-1.5 rtl:space-x-reverse px-3 py-1.5 rounded-full border border-gold-900/10 bg-gold-100 text-gold-900 hover:bg-gold-200 transition-all text-xs font-sans tracking-[0.1em] font-semibold cursor-pointer"
+              title={lang === 'en' ? 'العربية' : 'English'}
+            >
+              <Globe className="w-3.5 h-3.5 text-gold-300" />
+              <span>{lang === 'en' ? 'العربية' : 'EN'}</span>
+            </button>
+
+            {/* CTA BOOK NOW */}
+            <button
+              id="btn-nav-book-now"
+              onClick={onBookClick}
+              className="px-6 py-2 bg-gold-900 hover:bg-gold-300 text-white font-sans text-[10px] font-bold tracking-widest transition-colors duration-300 cursor-pointer uppercase shadow-xs border border-gold-900/10"
+            >
+              {t.btnBookNow}
+            </button>
+          </div>
+
+          {/* Mobile Menu Button */}
+          <div className="lg:hidden flex items-center space-x-3 rtl:space-x-reverse">
+            {/* Fast language switch for mobile */}
+            <button
+              id="mobile-lang-btn"
+              onClick={() => setLang(lang === 'en' ? 'ar' : 'en')}
+              className="px-2.5 py-1 rounded-full border border-gold-900/10 bg-gold-100 text-gold-900 text-xs font-semibold cursor-pointer"
+            >
+              {lang === 'en' ? 'عربي' : 'EN'}
+            </button>
+
+            <button
+              id="mobile-menu-toggle"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="p-2 rounded-sm border border-gold-900/10 text-gold-900 hover:text-gold-300 focus:outline-none cursor-pointer"
+            >
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      {/* Mobile Menu Panel */}
+      {mobileMenuOpen && (
+        <div id="mobile-nav-panel" className="lg:hidden bg-gold-50 border-b border-gold-900/10 absolute top-full left-0 right-0 py-6 px-4 space-y-6 animate-fade-in shadow-xl text-gold-900">
+          <nav className="flex flex-col space-y-4">
+            {navItems.map((item, idx) => (
+              <a
+                key={idx}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="font-sans text-xs font-semibold text-gold-900/80 hover:opacity-60 transition-opacity uppercase tracking-[0.2em] block text-center py-2 border-b border-gold-900/5"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="flex flex-col items-center space-y-4 pt-4">
+            <button
+              id="btn-mobile-manage-booking"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onManageClick();
+              }}
+              className="text-xs tracking-[0.2em] text-gold-900/80 hover:opacity-60 font-sans font-semibold uppercase py-2 cursor-pointer"
+            >
+              {t.btnModifyRes}
+            </button>
+
+            <button
+              id="btn-mobile-book-now"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onBookClick();
+              }}
+              className="w-full max-w-xs py-3 bg-gold-900 hover:bg-gold-300 text-white font-sans text-xs font-bold tracking-[0.2em] transition-colors cursor-pointer uppercase text-center flex items-center justify-center space-x-2"
+            >
+              <Calendar className="w-4 h-4" />
+              <span>{t.btnBookNow}</span>
+            </button>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}

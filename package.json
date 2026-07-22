@@ -1,0 +1,141 @@
+import React, { useState } from 'react';
+import { Mail, Phone, MapPin, Send, CheckCircle, Sparkles } from 'lucide-react';
+import { Language } from '../types';
+import { TRANSLATIONS } from '../data';
+
+interface FooterProps {
+  lang: Language;
+}
+
+export default function Footer({ lang }: FooterProps) {
+  const t = TRANSLATIONS[lang];
+  const isRtl = lang === 'ar';
+
+  const [emailInput, setEmailInput] = useState('');
+  const [showSubscribed, setShowSubscribed] = useState(false);
+
+  const handleSubscribe = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (emailInput.trim()) {
+      setShowSubscribed(true);
+      setTimeout(() => {
+        setEmailInput('');
+        setShowSubscribed(false);
+      }, 4000);
+    }
+  };
+
+  return (
+    <footer id="contact" className="bg-gold-950 text-gold-100 border-t border-gold-900/10 font-sans relative overflow-hidden">
+      
+      {/* Absolute decorative glow lines or desert graphics */}
+      <div className="absolute inset-0 z-0 opacity-5 pointer-events-none">
+        <svg viewBox="0 0 1440 320" className="w-full h-full absolute bottom-0 fill-gold-200">
+          <path d="M0,192L80,186.7C160,181,320,171,480,186.7C640,203,800,245,960,240C1120,235,1280,181,1360,154.7L1440,128L1440,320L1360,320C1280,320,1120,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z"></path>
+        </svg>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 border-b border-white/5 pb-12">
+          
+          {/* Column 1: Logo & Story */}
+          <div className="md:col-span-4 space-y-4 text-left rtl:text-right">
+            <div className="flex items-center space-x-3 rtl:space-x-reverse">
+              {/* SVG Logo icon identical to Header for branding consistency */}
+              <div className="relative w-10 h-10 flex items-center justify-center border border-gold-900/10 rounded-sm bg-gold-100">
+                <svg viewBox="0 0 100 100" className="w-6 h-6 fill-none stroke-gold-300 stroke-2">
+                  <path d="M50 15 L80 40 L80 85 L20 85 L20 40 Z" />
+                  <path d="M35 85 L35 55 Q50 40 65 55 L65 85" />
+                  <circle cx="50" cy="12" r="2" className="fill-gold-300" />
+                </svg>
+              </div>
+              <div className="flex flex-col">
+                <span className="font-serif text-lg tracking-[0.1em] text-white font-bold uppercase">{t.hotelName}</span>
+                <span className="text-[8px] tracking-widest text-gold-300 font-sans uppercase font-medium">{t.hotelSub}</span>
+              </div>
+            </div>
+
+            <p className="text-xs text-gold-100/75 leading-relaxed">
+              {lang === 'en'
+                ? 'Immerse yourself in authentic Emirati heritage and the sheer silence of rolling desert dunes. Almanzil is a masterfully preserved retreat combining traditional wind tower architecture with bespoke modern luxury.'
+                : 'انغمس في التراث الإماراتي الأصيل والهدوء المطلق للكثبان الرملية الذهبية المتموجة. منتجع المنزل هو ملاذ تراثي محفوظ بعناية فائقة يجمع بين روعة العمارة التقليدية لأبراج الرياح والفخامة العصرية المخصصة.'}
+            </p>
+          </div>
+
+          {/* Column 2: Direct Contact Details */}
+          <div className="md:col-span-4 space-y-4 text-left rtl:text-right">
+            <h4 className="font-serif text-xs font-bold uppercase tracking-[0.2em] text-gold-300">
+              {lang === 'en' ? 'Direct Concierge' : 'خدمات الاستقبال التراثية'}
+            </h4>
+            
+            <ul className="space-y-3.5 text-xs text-gold-100/75 font-sans">
+              <li className="flex items-start space-x-3 rtl:space-x-reverse">
+                <MapPin className="w-4 h-4 text-gold-300 shrink-0 mt-0.5" />
+                <span className="leading-relaxed">{t.locationDetail}</span>
+              </li>
+              <li className="flex items-center space-x-3 rtl:space-x-reverse">
+                <Phone className="w-4 h-4 text-gold-300 shrink-0" />
+                <span>+971 6 544 8888</span>
+              </li>
+              <li className="flex items-center space-x-3 rtl:space-x-reverse">
+                <Mail className="w-4 h-4 text-gold-300 shrink-0" />
+                <span>concierge@almanzilresort.ae</span>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 3: Newsletter Sign up / Keep in Touch */}
+          <div className="md:col-span-4 space-y-4 text-left rtl:text-right">
+            <h4 className="font-serif text-xs font-bold uppercase tracking-[0.2em] text-gold-300">
+              {lang === 'en' ? 'Newsletter Subscription' : 'النشرة البريدية التراثية'}
+            </h4>
+            <p className="text-xs text-gold-100/75 leading-relaxed">
+              {lang === 'en'
+                ? 'Subscribe to receive seasonal desert experiences, wellness rituals, and exclusive villa packages.'
+                : 'اشترك معنا لتصلك تجارب الصحراء الموسمية، وعلاجات سبا الواحة، وعروض الفلل الحصرية الخاصة بمنتجعنا.'}
+            </p>
+
+            <form onSubmit={handleSubscribe} className="space-y-2">
+              <div className="flex rounded-sm overflow-hidden border border-white/10 shadow-xs">
+                <input
+                  type="email"
+                  required
+                  placeholder={lang === 'en' ? 'Your email address' : 'عنوان بريدك الإلكتروني'}
+                  value={emailInput}
+                  onChange={(e) => setEmailInput(e.target.value)}
+                  className="bg-white/10 text-white placeholder-gold-300/50 p-2 text-xs flex-1 border-0 focus:outline-none focus:ring-1 focus:ring-gold-300 focus:bg-white/15"
+                />
+                <button
+                  type="submit"
+                  className="bg-gold-900 hover:bg-gold-300 active:bg-gold-900 text-white px-4 py-2 cursor-pointer transition-colors border-l border-white/10"
+                >
+                  <Send className="w-3.5 h-3.5" />
+                </button>
+              </div>
+
+              {showSubscribed && (
+                <div className="text-[10px] text-green-400 font-semibold flex items-center space-x-1 rtl:space-x-reverse animate-fade-in">
+                  <CheckCircle className="w-3 h-3 text-green-500" />
+                  <span>{lang === 'en' ? 'Successfully subscribed. Shukran!' : 'تم الاشتراك بنجاح. شكراً لك!'}</span>
+                </div>
+              )}
+            </form>
+          </div>
+
+        </div>
+
+        {/* Bottom copyright alignment */}
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-[10px] text-gold-300/60 font-sans tracking-wide">
+          <p className="text-center sm:text-left rtl:sm:text-right">
+            {t.copyright}
+          </p>
+          <div className="flex items-center space-x-1.5 rtl:space-x-reverse mt-2 sm:mt-0">
+            <Sparkles className="w-3.5 h-3.5 text-gold-300/70" />
+            <span>{lang === 'en' ? 'Inspired by Emirati Windtowers' : 'مستوحى من الهندسة المعمارية لأبراج الرياح'}</span>
+          </div>
+        </div>
+
+      </div>
+    </footer>
+  );
+}

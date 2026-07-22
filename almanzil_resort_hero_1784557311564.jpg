@@ -1,0 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-display: "Cinzel Decorative", serif;
+  
+  /* Traditional Emirati luxury color palette - Redefined for Geometric Balance */
+  --color-gold-50: #F7F3F0;
+  --color-gold-100: #EAE3DC;
+  --color-gold-200: #D4CBBF;
+  --color-gold-300: #C5A059;
+  --color-gold-400: #C5A059;
+  --color-gold-500: #A0824B;
+  --color-gold-600: #886D3C;
+  --color-gold-700: #5C4A3E;
+  --color-gold-800: #42352C;
+  --color-gold-900: #2D241E;
+  --color-gold-950: #2D241E;
+}
+
+/* Custom global overrides for premium experience */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: #F7F3F0;
+  color: #2D241E;
+}
+
+/* Hide scrollbars for nice slide views while keeping scroll action */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
